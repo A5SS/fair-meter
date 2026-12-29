@@ -274,7 +274,7 @@ def reliability(tested: pl.DataFrame) -> None:
     kept = np.linspace(0.05, 1, 39)
     order = error[np.argsort(doubt)]
     right.plot(kept, [np.median(order[: int(len(order) * share)]) for share in kept], color=MAIN, lw=2)
-    right.set(title="Error when keeping the most certain", xlabel="Share of sales kept", ylabel="Median error")
+    right.set(title="Error of the surest sales", xlabel="Share of sales kept", ylabel="Median error")
     for axis in (left, right):
         axis.xaxis.set_major_formatter(PERCENT)
         axis.yaxis.set_major_formatter(PERCENT)

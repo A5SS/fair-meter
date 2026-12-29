@@ -1,6 +1,8 @@
 .tool {
+  --start: max(var(--edge), calc(50vw - 660px + var(--edge)));
+  --end: clamp(20px, 3.4vw, 56px);
   display: grid;
-  grid-template-columns: minmax(340px, 1fr) 1.7fr;
+  grid-template-columns: calc(var(--start) + 360px + var(--end)) minmax(0, 1fr);
   min-height: min(760px, calc(100vh - 68px));
   border-block-end: 2px solid var(--ink);
 }
@@ -10,7 +12,7 @@
   align-content: center;
   gap: 24px;
   padding-block: 48px 56px;
-  padding-inline: max(var(--edge), calc(50vw - 660px + var(--edge))) clamp(20px, 3.4vw, 56px);
+  padding-inline: var(--start) var(--end);
   background: var(--tape);
 }
 
