@@ -92,4 +92,4 @@ LightGBM and PyTorch clash inside one process on macOS, so each model runs as it
 
 The price per metre is the sale price divided by the recorded area. Error is higher for farms, shops and districts with few sales, and the confidence level reflects that. Estimates are statistical and do not replace a certified valuer. This is an independent project, not affiliated with any government body.
 
-© 2026 Abdullah Hafed Alamrani. All rights reserved. [s6.sa](https://s6.sa)
+© 2026 Abduallah Al-Omrani. All rights reserved. [s6.sa](https://s6.sa)
