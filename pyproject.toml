@@ -1,0 +1,19 @@
+[project]
+name = "fair-meter"
+version = "1.0.0"
+description = "Price per square metre estimates from Saudi real estate open data"
+requires-python = ">=3.12"
+dependencies = ["lightgbm", "matplotlib", "numpy", "polars", "scikit-learn", "scipy", "torch"]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

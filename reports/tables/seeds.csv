@@ -1,0 +1,7 @@
+model,measure,seeds,mean,std
+lightgbm,r2,3,0.787633,0.000375
+lightgbm,median_error,3,0.264362,0.000363
+lightgbm,mae_log,3,0.483092,0.000441
+attention,r2,3,0.779989,0.001374
+attention,median_error,3,0.262776,0.000816
+attention,mae_log,3,0.486572,0.000901

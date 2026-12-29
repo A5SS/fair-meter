@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>قدّر سعر المتر | سعر المتر</title>
+  <meta name="description" content="اختر الحي والمساحة واعرف سعر المتر المتوقع والنطاق حوله ودرجة الثقة.">
+  <meta name="author" content="عبدالله حافظ العمراني">
+  <meta name="theme-color" content="#ffc61a">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/beiruti.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/charts.css">
+  <link rel="stylesheet" href="css/estimate.css">
+  <script type="module" src="js/estimate.js"></script>
+</head>
+<body data-title="estimate.title">
+  <a class="skip" href="#main" data-t="skip">انتقل إلى المحتوى</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="icon.svg" width="34" height="34" alt=""><span data-t="brand">سعر المتر</span></a>
+      <nav aria-label="الصفحات">
+        <a href="./#method" data-t="nav.method">النموذج</a>
+        <a href="./#accuracy" data-t="nav.accuracy">الدقة</a>
+        <a href="./#charts" data-t="nav.charts">الرسومات</a>
+      </nav>
+      <button class="lang" type="button">EN</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="tool">
+      <form id="form" class="ask">
+        <h1 data-t="form.title">قدّر سعر المتر</h1>
+        <div class="field">
+          <label for="city" data-t="form.city">المدينة</label>
+          <div class="picker">
+            <input id="city" type="text" role="combobox" autocomplete="off" aria-controls="cities" aria-expanded="false">
+            <ul class="options" id="cities" role="listbox" hidden></ul>
+          </div>
+        </div>
+        <div class="field">
+          <label for="district" data-t="form.district">الحي</label>
+          <div class="picker">
+            <input id="district" type="text" role="combobox" autocomplete="off" aria-controls="districts" aria-expanded="false">
+            <ul class="options" id="districts" role="listbox" hidden></ul>
+          </div>
+        </div>
+        <fieldset>
+          <legend data-t="form.use">التصنيف</legend>
+          <div class="uses">
+            <label><input type="radio" name="use" value="home" checked><span data-t="form.home">سكني</span></label>
+            <label><input type="radio" name="use" value="shop"><span data-t="form.shop">تجاري</span></label>
+            <label><input type="radio" name="use" value="farm"><span data-t="form.farm">زراعي</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="area" data-t="form.area">المساحة بالمتر المربع</label>
+          <div class="area">
+            <input id="area" type="number" inputmode="numeric" min="150" max="5000" step="1" value="375">
+            <input id="area-slide" type="range" min="0" max="1000" step="1" aria-label="المساحة">
+          </div>
+        </div>
+      </form>
+
+      <section class="result">
+        <div aria-live="polite">
+          <p id="place"></p>
+          <p class="price"><strong id="meter"></strong> <span data-t="result.unit">ريال للمتر</span></p>
+          <p class="range-name" data-t="result.range">النطاق المتوقع</p>
+          <div class="range"><b id="low"></b><div class="range-tape"><i id="needle"></i></div><b id="high"></b></div>
+          <p id="total"></p>
+          <div id="trust">
+            <span class="level" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <h2 id="trust-name"></h2>
+            <p id="trust-text"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="wrap evidence">
+      <section>
+        <h2 data-t="result.sales">آخر الصفقات في الحي</h2>
+        <p data-t="result.sales.note">كل قطعة صفقة مسجلة، والمسها لتشوف تفاصيلها.</p>
+        <div id="sales"></div>
+        <div class="legend" id="sales-legend"></div>
+      </section>
+      <section>
+        <h2 data-t="result.history">وسيط سعر المتر في كل ربع</h2>
+        <div id="history"></div>
+      </section>
+      <p class="period" data-t="result.period">التقديرات للربع الرابع من 2026.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <div class="wrap">
+        <div>
+          <p class="brand"><img src="icon.svg" width="40" height="40" alt=""><span data-t="brand">سعر المتر</span></p>
+          <p data-t="foot.text">تقدير إحصائي مبني على صفقات مسجلة، ولا يغني عن مقيّم معتمد. مشروع مستقل لا يتبع أي جهة حكومية.</p>
+        </div>
+        <div>
+          <h3 data-t="foot.pages">الصفحات</h3>
+          <ul>
+            <li><a href="estimate.html" data-t="closing.button">قدّر سعر المتر</a></li>
+            <li><a href="./#accuracy" data-t="foot.accuracy">دقة النموذج</a></li>
+            <li><a href="./#charts" data-t="charts.title">رسومات التدريب والاختبار</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-t="foot.owner">تصميم وتطوير</h3>
+          <ul>
+            <li data-t="foot.name">عبدالله حافظ العمراني</li>
+            <li><a href="https://s6.sa" dir="ltr">s6.sa</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="rights">
+      <div class="wrap">
+        <span data-t="rights">© 2026 عبدالله حافظ العمراني. جميع الحقوق محفوظة.</span>
+        <a href="https://s6.sa" dir="ltr">s6.sa</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

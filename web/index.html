@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سعر المتر: كم يسوى المتر في حيّك؟</title>
+  <meta name="description" content="نموذج يقدّر سعر المتر في 140 مدينة سعودية من صفقات وزارة العدل المفتوحة، ويبيّن مدى تأكده من كل تقدير.">
+  <meta name="author" content="عبدالله حافظ العمراني">
+  <meta name="theme-color" content="#ffc61a">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/beiruti.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/charts.css">
+  <link rel="stylesheet" href="css/rail.css">
+  <script type="module" src="js/home.js"></script>
+</head>
+<body class="home" data-title="home.title">
+  <a class="skip" href="#main" data-t="skip">انتقل إلى المحتوى</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="icon.svg" width="34" height="34" alt=""><span data-t="brand">سعر المتر</span></a>
+      <nav aria-label="أقسام الصفحة">
+        <a href="#problem" data-t="nav.problem">المشكلة</a>
+        <a href="#method" data-t="nav.method">النموذج</a>
+        <a href="#accuracy" data-t="nav.accuracy">الدقة</a>
+        <a href="#charts" data-t="nav.charts">الرسومات</a>
+        <a href="#tools" data-t="nav.tools">التقنيات</a>
+      </nav>
+      <button class="lang" type="button">EN</button>
+      <a class="button" href="estimate.html" data-t="nav.try">جرّب التقدير</a>
+    </div>
+    <div class="reel" aria-hidden="true"></div>
+  </header>
+
+  <nav class="rail" aria-label="موقعك في الصفحة"><ol></ol></nav>
+
+  <main id="main">
+    <section class="hero" id="start">
+      <div class="wrap">
+        <h1 data-t="hero.title">كم يسوى المتر في حيّك؟</h1>
+        <div class="ask">
+          <p data-t="hero.text">تعلّم النموذج من 1,436,875 صفقة عقارية نشرتها وزارة العدل. اكتب اسم الحي، ويعطيك سعر المتر المتوقع والنطاق حوله، ويقول لك كم هو واثق.</p>
+          <div class="picker">
+            <input id="search" type="text" role="combobox" autocomplete="off" aria-controls="found" aria-expanded="false" aria-label="الحي" placeholder="اكتب اسم الحي أو المدينة" data-hint="hero.hint">
+            <ul class="options" id="found" role="listbox" hidden></ul>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <figure class="sheet">
+          <figcaption>
+            <span data-t="plan.caption">حي النرجس في الرياض. كل قطعة هنا صفقة سكنية مسجلة: عرضها من مساحتها، ولونها من سعر مترها.</span>
+            <output id="plan-read"></output>
+          </figcaption>
+          <div id="plan"></div>
+          <div class="tape">
+            <input id="plan-time" type="range" min="1" max="320" value="320" aria-label="الزمن">
+            <div class="tape-years" id="plan-years" aria-hidden="true"></div>
+          </div>
+          <div class="legend" id="plan-legend"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap part" id="problem">
+      <h2 data-t="problem.title">نفس الحي ونفس المساحة، والفرق 360 ألف ريال</h2>
+      <div class="twins">
+        <div class="twins-text">
+          <p data-t="problem.one">قطعتان في حي طيبة بجدة، مساحة كل واحدة 375 م². بيعت الأولى في 9 أغسطس 2026، وبيعت الثانية بعدها بيومين.</p>
+          <p data-t="problem.two">راجعنا 101,258 زوجًا من الصفقات السكنية المتقاربة في الحي والمساحة والتاريخ، وفي ثلثها يختلف السعر بأكثر من 20%. متوسط الحي وحده ما يكفي، والرقم الواحد بلا نطاق يوحي بدقة غير موجودة.</p>
+        </div>
+        <div class="plots" id="twins"></div>
+      </div>
+      <figure class="gaps">
+        <figcaption data-t="problem.gaps">كم يختلف السعر بين صفقتين متشابهتين؟</figcaption>
+        <div id="gaps"></div>
+      </figure>
+    </section>
+
+    <section class="method" id="method">
+      <div class="wrap">
+        <h2 data-t="method.title">كيف وصل إلى السعر، خطوة بخطوة</h2>
+        <p class="lead" data-t="method.text">هذا تقدير حقيقي من مرحلة الاختبار: قطعة 205.7 م² في حي الفيحاء بجدة، بيعت في 21 مايو 2026. النموذج ما شاف سعرها، واخترناها لأن خطأها قريب من المعتاد في التقديرات عالية الثقة.</p>
+        <div class="walk">
+          <figure class="stage"><div id="stage"></div></figure>
+          <ol class="steps">
+            <li data-step="1"><h3 data-t="step1.title">يجمع آخر 48 صفقة في الحي</h3><p data-t="step1.text">كل نقطة صفقة سابقة من نفس التصنيف، مسجلة قبل الربع الذي نقدّر فيه. ما يدخل أي سعر من المستقبل.</p></li>
+            <li data-step="2"><h3 data-t="step2.title">يعطي كل صفقة وزنها</h3><p data-t="step2.text">شبكة عصبية بآلية attention تقرأ مساحة كل صفقة وسعرها وعمرها، وتكبّر أثر الأقرب للعقار المطلوب. حجم النقطة هو الوزن الذي أعطته فعلًا.</p></li>
+            <li data-step="3"><h3 data-t="step3.title">يسأل نموذجين مختلفين</h3><p data-t="step3.text">LightGBM يقرأ 50 خاصية عن الحي والمدينة والوقت، وشبكة PyTorch تقرأ الصفقات نفسها. كل واحد يخطئ بطريقة مختلفة.</p></li>
+            <li data-step="4"><h3 data-t="step4.title">يخرج بسعر ونطاق</h3><p data-t="step4.text">السعر 60% من LightGBM و40% من الشبكة. ونموذج ثالث يتوقع حجم الخطأ، فيضيق النطاق أو يتسع. البيع الفعلي وقع داخله.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap part" id="features">
+      <h2 data-t="features.title">ما الذي يميّزه</h2>
+      <dl class="traits">
+        <div><dd class="shown" aria-hidden="true">3,288<i></i>4,805</dd><dt data-t="trait1.title">نطاق مع كل سعر</dt><dd data-t="trait1.text">تشوف أقل وأعلى سعر متوقع. النطاق مصمم ليحوي 80% من الصفقات، وفي الاختبار حوى 79.3% منها.</dd></div>
+        <div><dd class="shown errors" aria-hidden="true"><b style="--error: 9.2"></b><b style="--error: 13.3"></b><b style="--error: 22.8"></b><b style="--error: 48.6"></b></dd><dt data-t="trait2.title">يقول لك متى يشك</dt><dd data-t="trait2.text">أربع درجات ثقة. وسيط الخطأ في العالية 9.2% وفي المنخفضة 48.6%، والدرجة تظهر بجانب السعر.</dd></div>
+        <div><dt data-t="trait3.title">ما يغش من المستقبل</dt><dd data-t="trait3.text">كل صفقة تُقدَّر بما نُشر قبل ربعها فقط، بنفس الطريقة التي ستستخدمه بها اليوم.</dd></div>
+        <div><dt data-t="trait4.title">سكني وتجاري وزراعي</dt><dd data-t="trait4.text">140 مدينة في المناطق الثلاث عشرة، مع آخر صفقات كل حي وتاريخ سعره.</dd></div>
+        <div><dt data-t="trait5.title">يتأقلم مع حركة السوق</dt><dd data-t="trait5.text">يبدأ من أسعار الحي الحالية ويتعلم الفرق عنها، فما يحتاج أن يحفظ مستوى الأسعار.</dd></div>
+        <div><dt data-t="trait6.title">بدون حساب ولا تسجيل</dt><dd data-t="trait6.text">التقديرات محسوبة مسبقًا وتصلك كملفات خفيفة، فتفتح الصفحة بسرعة على الجوال.</dd></div>
+      </dl>
+    </section>
+
+    <section class="accuracy" id="accuracy">
+      <div class="wrap">
+        <div class="verdict">
+          <div>
+            <h2 data-t="accuracy.title">سعر الحي بفرق 9.4%، والصفقة الواحدة أصعب</h2>
+            <p data-t="accuracy.one">أخفينا عن النموذج كل صفقات الربعين الثاني والثالث من 2026، وعددها 61,645، ثم قارنّا تقديره بما بيع فعلًا.</p>
+            <p data-t="accuracy.two">في الأحياء السكنية التي فيها 20 صفقة أو أكثر كان وسيط الفرق عن سعر الحي الفعلي 9.4%، وR² يساوي 0.944. أما على مستوى الصفقة الواحدة فوسيط الخطأ 26.1% وR² يساوي 0.788، لأن حالة العقار وظروف البيع ما تظهر في السجل.</p>
+          </div>
+          <figure>
+            <figcaption data-t="accuracy.points">سعر المتر الفعلي مقابل المتوقع، وكل نقطة وسيط حي سكني في ربع</figcaption>
+            <div id="points"></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap part" id="compare">
+      <h2 data-t="compare.title">قارنّاه بتسع طرق أخرى</h2>
+      <p class="lead" data-t="compare.text">كلها على نفس الصفقات. النقطة وسيط الخطأ، والخط فترة ثقة 95%.</p>
+      <div id="benchmark"></div>
+      <p class="note" data-t="compare.note">Random Forest أعلى قليلًا في R²، لكن وسيط خطئه أكبر بنحو نقطتين. والفرق بين نموذجنا النهائي وLightGBM وحده صغير ويقع ضمن هامش العينة.</p>
+      <div class="trust">
+        <div>
+          <h3 data-t="trust.title">كلما زادت ثقته قلّ خطؤه</h3>
+          <p data-t="trust.text">لو أخذت أوثق 20% من التقديرات فقط ينزل وسيط الخطأ إلى قرابة 10%. وهذا الأهم للمستخدم: يعرف أي رقم يعتمد عليه.</p>
+          <div id="kept"></div>
+        </div>
+        <div id="tiers"></div>
+      </div>
+    </section>
+
+    <section class="charts" id="charts">
+      <div class="wrap">
+        <h2 data-t="charts.title">رسومات التدريب والاختبار</h2>
+        <div class="gallery">
+          <figure class="half"><h3 data-t="fig.trees">بعد 400 شجرة يكاد التحسن يتوقف</h3><div id="fig-trees"></div><figcaption data-t="fig.trees.note">خطأ LightGBM على التدريب والتحقق مع زيادة الأشجار. النموذج النهائي فيه 495 شجرة</figcaption></figure>
+          <figure class="half"><h3 data-t="fig.network">الشبكة استقرت خلال جولات قليلة</h3><div id="fig-network"></div><figcaption data-t="fig.network.note">متوسط ثلاث مرات تدريب ببدايات مختلفة</figcaption></figure>
+          <figure class="wide"><h3 data-t="fig.ablation">صفقات الحي هي أهم ما يقرؤه النموذج</h3><div id="fig-ablation"></div><figcaption data-t="fig.ablation.note">الزيادة في متوسط الخطأ اللوغاريتمي بعد حذف كل مجموعة وإعادة التدريب، مع فترة ثقة 95%</figcaption></figure>
+          <figure class="slim"><h3 data-t="fig.size">بعد 120 ألف صفقة يقل أثر الزيادة</h3><div id="fig-size"></div><figcaption data-t="fig.size.note">وسيط الخطأ بحسب عدد صفقات التدريب</figcaption></figure>
+          <figure class="full"><h3 data-t="fig.rolling">أعدنا الاختبار على 11 ربعًا متتاليًا</h3><div id="fig-rolling"></div><figcaption data-t="fig.rolling.note">في كل ربع نتدرب على ما قبله فقط، ثم نقيس وسيط الخطأ عليه</figcaption></figure>
+          <figure class="half"><h3 data-t="fig.area">الشبكة تركّز على المساحات القريبة</h3><div id="fig-area"></div><figcaption data-t="fig.area.note">الوزن مقارنة بتوزيع متساوٍ، بحسب فرق المساحة عن العقار المطلوب</figcaption></figure>
+          <figure class="half"><h3 data-t="fig.calibration">النطاق يفي بوعده</h3><div id="fig-calibration"></div><figcaption data-t="fig.calibration.note">نسبة الصفقات داخل النطاق مقابل النسبة الموعودة</figcaption></figure>
+          <figure class="slim"><h3 data-t="fig.history">كثرة الصفقات تصنع الفرق</h3><div id="fig-history"></div><figcaption data-t="fig.history.note">وسيط الخطأ بحسب عدد الصفقات السابقة في الحي</figcaption></figure>
+          <figure class="wide"><h3 data-t="fig.regions">الخطأ يختلف من منطقة لأخرى</h3><div id="fig-regions"></div><figcaption data-t="fig.regions.note">وسيط الخطأ على مستوى الصفقة في كل منطقة</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap part" id="tools">
+      <h2 data-t="tools.title">التقنيات المستخدمة</h2>
+      <ul class="tools">
+        <li><img src="icons/python.svg" width="40" height="40" alt=""><strong lang="en">Python</strong><span data-t="tool.python">كل مراحل المشروع من التنزيل إلى التصدير</span></li>
+        <li><img src="icons/polars.svg" width="40" height="40" alt=""><strong lang="en">Polars</strong><span data-t="tool.polars">تنظيف 1.5 مليون سجل</span></li>
+        <li><img src="icons/numpy.svg" width="40" height="40" alt=""><strong lang="en">NumPy</strong><span data-t="tool.numpy">بناء الخصائص من تاريخ كل حي</span></li>
+        <li><img src="icons/lightgbm.svg" width="40" height="40" alt=""><strong lang="en">LightGBM</strong><span data-t="tool.lightgbm">نموذج السعر ونموذج توقّع الخطأ</span></li>
+        <li><img src="icons/pytorch.svg" width="40" height="40" alt=""><strong lang="en">PyTorch</strong><span data-t="tool.pytorch">شبكة attention على آخر 48 صفقة</span></li>
+        <li><img src="icons/scikitlearn.svg" width="40" height="40" alt=""><strong lang="en">scikit-learn</strong><span data-t="tool.sklearn">نماذج المقارنة Ridge وRandom Forest</span></li>
+        <li><img src="icons/pytest.svg" width="40" height="40" alt=""><strong lang="en">pytest</strong><span data-t="tool.pytest">اختبارات تمنع تسرّب المستقبل إلى التدريب</span></li>
+        <li><img src="icons/javascript.svg" width="40" height="40" alt=""><strong lang="en">JavaScript</strong><span data-t="tool.javascript">الموقع ورسوماته بدون مكتبات</span></li>
+      </ul>
+      <div class="origin">
+        <h3 data-t="data.title">من أين جاءت البيانات</h3>
+        <p data-t="data.text">من ملفات الصفقات العقارية التي تنشرها وزارة العدل كل ربع على <a href="https://open.data.gov.sa/ar/datasets/view/7f7def72-977f-4bc2-a7b4-e60e87507252">المنصة الوطنية للبيانات المفتوحة</a>. جمعنا 27 ملفًا من 2020 إلى 2026 فيها 1,504,731 سجلًا، وبعد استبعاد الصفقات التي تضم أكثر من عقار والقيم الخارجة عن المعقول بقيت 1,436,875 صفقة.</p>
+        <div id="market"></div>
+      </div>
+    </section>
+
+    <section class="closing" id="try">
+      <div class="wrap">
+        <h2 data-t="closing.title">جرّبه على حي تعرف أسعاره</h2>
+        <a class="button" href="estimate.html" data-t="closing.button">قدّر سعر المتر</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <div class="wrap">
+        <div>
+          <p class="brand"><img src="icon.svg" width="40" height="40" alt=""><span data-t="brand">سعر المتر</span></p>
+          <p data-t="foot.text">تقدير إحصائي مبني على صفقات مسجلة، ولا يغني عن مقيّم معتمد. مشروع مستقل لا يتبع أي جهة حكومية.</p>
+        </div>
+        <div>
+          <h3 data-t="foot.pages">الصفحات</h3>
+          <ul>
+            <li><a href="estimate.html" data-t="closing.button">قدّر سعر المتر</a></li>
+            <li><a href="#accuracy" data-t="foot.accuracy">دقة النموذج</a></li>
+            <li><a href="#charts" data-t="charts.title">رسومات التدريب والاختبار</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-t="foot.owner">تصميم وتطوير</h3>
+          <ul>
+            <li data-t="foot.name">عبدالله حافظ العمراني</li>
+            <li><a href="https://s6.sa" dir="ltr">s6.sa</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="rights">
+      <div class="wrap">
+        <span data-t="rights">© 2026 عبدالله حافظ العمراني. جميع الحقوق محفوظة.</span>
+        <a href="https://s6.sa" dir="ltr">s6.sa</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
